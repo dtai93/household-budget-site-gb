@@ -22,13 +22,15 @@
 .chart-row { display: flex; gap: 8px; align-items: center; }
 .bar-row { display: grid; grid-template-columns: 92px 1fr 72px; gap: 4px; align-items: center; margin: 2px 0; }
 .bar-name { font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-track { position: relative; height: 9px; background: var(--stone); border-radius: 99px; }
-.bar-track i { position: absolute; left: 0; top: 0; height: 9px; border-radius: 99px; }
-.bar-track .plan { background: #c8b49a; }
-.bar-track .spent { background: var(--green); top: 2px; height: 5px; }
+.bar-track { position: relative; height: 10px; background: #efe4d4; border-radius: 99px; }
+.bar-track .spent { position: absolute; left: 0; top: 0; height: 10px; border-radius: 99px; background: var(--green); }
 .bar-track .spent.over { background: var(--brick); }
+.bar-track .spent.mark { background: var(--copper); }
+.bar-track .tick { position: absolute; top: -3px; width: 2px; height: 16px; background: #1a1714; }
 .bar-fig { font-size: 0.75rem; text-align: right; color: var(--green); font-weight: 700; }
 .bar-fig.over { color: var(--brick); }
+.bar-fig.mark { color: var(--copper-ink); }
+input[type="range"] { accent-color: var(--copper); width: 100%; }
 .alert { border-left: 4px solid var(--copper); padding: 4px 0 4px 8px; margin: 6px 0; }
 .alert strong { display: block; }
 .alert p, .mini { font-size: 0.8rem; }

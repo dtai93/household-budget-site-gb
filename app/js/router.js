@@ -61,10 +61,12 @@ export async function draw() {
 
 export function start() {
   window.addEventListener("hashchange", () => { draw(); });
-  document.getElementById("reset").addEventListener("click", async () => {
+  const reset = async () => {
     const store = await import("./store.js");
     store.resetExample();
-  });
+  };
+  document.getElementById("reset").addEventListener("click", reset);
+  document.getElementById("reset-phone").addEventListener("click", reset);
   import("./store.js").then((store) => store.subscribe(() => { draw(); }));
   if (!location.hash) location.hash = "#/";
   draw();

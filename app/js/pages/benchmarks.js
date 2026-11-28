@@ -1,7 +1,7 @@
 import { snapshot } from "../store.js";
 import { categoryRows } from "../budget-math.js";
 import { barChart } from "../charts/bars.js";
-import { money, num, pct } from "../money.js";
+import { money, num } from "../money.js";
 import { esc } from "../widgets/bits.js";
 import { BENCHMARKS } from "../../data/benchmarks.js";
 
@@ -11,7 +11,7 @@ const PAIRS = [
   { ids: ["mortgage"], bench: "ces-housing", label: "Mortgage", note: "BLS housing includes shelter, utilities, operations, supplies, and furnishings." },
   { ids: ["utilities"], bench: "ces-utilities", label: "Utilities", note: "Already inside BLS housing. The example tracks utilities apart from the mortgage." },
   { ids: ["gasoline", "car-insurance", "auto-loan"], bench: "ces-transport", label: "Gas, cover, loan", note: "Not the full transportation basket. BLS includes vehicle purchases." },
-  { ids: ["health"], bench: "ces-healthcare", label: "Health, out of pocket", note: "BLS healthcare includes insurance premiums. This line does not." },
+  { ids: ["health"], bench: "ces-healthcare", label: "Health", note: "Out of pocket only. BLS healthcare includes insurance premiums." },
   { ids: ["fun"], bench: "ces-entertainment", label: "Fun", note: "Nearest BLS group, not the same basket." },
   { ids: ["giving"], bench: "ces-cash-contributions", label: "Giving", note: "Cash contributions to people and groups outside the household." },
 ];
@@ -53,10 +53,11 @@ export function render(root) {
     <div class="page-head"><div><h1>How this household compares</h1><p>Example November 2026 spending next to published US figures. Different baskets stay labelled.</p></div></div>
     <article class="card">
       <h2>November example vs 2025 BLS average, per month</h2>
-      <p class="mini">Copper bar is the example. Tan bar is the BLS annual average divided by 12. Brick is not used here: above the average is not the same as over budget.</p>
+      <p class="mini">Copper bar is the example month. The black tick is the 2025 BLS average divided by 12. Above that tick is not the same thing as over budget.</p>
       ${barChart(bars, true)}
       <table><thead><tr><th>Example line</th><th class="num">Nov 2026</th><th class="num">BLS / month</th><th>Why the columns differ</th></tr></thead>
-      <tbody>${compared.map((row) => `<tr><td>${esc(row.label)}</td><td class="num">${money(row.ours)}</td><td class="num">${money(row.avgMonth)}</td><td class="mini">${esc(row.note)} ${esc(row.bench.source)}, ${esc(row.bench.period)}. <a href="${esc(row.bench.source_url)}" target="_blank" rel="noopener">Source</a></td></tr>`).join("")}</tbody></table>
+      <tbody>${compared.map((row) => `<tr><td>${esc(row.label)}</td><td class="num">${money(row.ours)}</td><td class="num">${money(row.avgMonth)}</td><td class="mini">${esc(row.note)} <a href="${esc(row.bench.source_url)}" target="_blank" rel="noopener">BLS CES, ${esc(row.bench.period)}</a></td></tr>`).join("")}</tbody></table>
+      <p class="source">U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys, 2025. The monthly column is that annual average divided by 12.</p>
     </article>
     <div class="grid-2" style="margin-top:8px">
       <article class="card">

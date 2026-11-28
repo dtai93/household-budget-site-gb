@@ -21,3 +21,6 @@ Phase 2 builds the site pages on these files. Phase 3 is screenshots and the dos
 
 Done this session: LICENSE, main.ts, 38 benchmarks, example household, 70 transactions, 8 guides, data checker.
 Next session: hash-routed pages, boot plus per-page modules, cover with figures and charts, phone layout.
+
+Done this session: Copper Jar shell and eight hash routes. Boot is index.html, css/base.css (imports layout and components), and js/main.js. Pages, charts, store, and data load with import(). November example: spent $6,669.47, left −$100.47, savings rate 13.2% (emergency, Roth, repairs). Plan edits, added transactions, bill paid toggles, and goal adds persist in localStorage; Reset clears them. Screenshots of the new pages were checked in E:/makefun/tmp/budget-src (desktop dashboard, plan, debt, benchmarks, transactions, bills, goals, guides, and phone dashboard).
+Next session: replace screenshots/ (still the starter recipe JPEGs) and shots.json, confirm dossier first-load totals, and do a final visual pass on the cover at 768-wide.

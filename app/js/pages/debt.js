@@ -44,7 +44,7 @@ export function render(root, query) {
     </section>
     <article class="card" style="margin-top:8px">
       <h2>${view.method === "avalanche" ? "Avalanche" : "Snowball"} balance with ${money(view.extra)} extra</h2>
-      <p class="mini">Selected plan pays off ${when(chosen)} and saves ${money(saved)} of interest versus minimums. The gray line is minimums only.</p>
+      <p class="mini">Selected plan pays off ${when(chosen)} and saves ${money(saved)} of interest versus minimums. The tan line is minimums only.</p>
       ${chart}
     </article>
     <article class="card" style="margin-top:8px">
