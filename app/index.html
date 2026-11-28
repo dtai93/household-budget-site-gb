@@ -3,13 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weeknight Kitchen</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+<title>Copper Jar</title>
+<link rel="stylesheet" href="css/base.css">
 </head>
 <body>
-<header><a href="#/">Weeknight Kitchen</a></header>
-<main id="app"></main>
-<footer>Six recipes for busy evenings.</footer>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#/">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="8" y="6" width="16" height="4" rx="1" fill="#e7b48a"></rect>
+        <path fill="#b4652f" d="M9 11h14c.8 4 1.4 9 .8 13.2-.5 3.4-2.6 5.8-7.8 5.8s-7.3-2.4-7.8-5.8C7.6 20 8.2 15 9 11z"></path>
+        <rect x="12" y="16" width="8" height="3" rx="1" fill="#f6e2cc"></rect>
+      </svg>
+      <span><strong>Copper Jar</strong><small>the household budget that adds up</small></span>
+    </a>
+    <p class="who">Example household · Okafor-Reyes · November 2026</p>
+    <div class="months" role="group" aria-label="Month">
+      <button type="button" disabled title="The example ledger is November 2026">Oct</button>
+      <button type="button" class="on" aria-pressed="true">Nov 2026</button>
+      <button type="button" disabled title="The example ledger is November 2026">Dec</button>
+    </div>
+  </header>
+  <div class="body">
+    <nav class="side" id="nav" aria-label="Sections"></nav>
+    <main id="app"></main>
+  </div>
+  <footer class="foot">
+    <p>Example household amounts are a worked example, not a survey. National figures name the agency and period on the page where they appear.</p>
+    <button type="button" id="reset">Reset to example</button>
+  </footer>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</div>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

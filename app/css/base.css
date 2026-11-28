@@ -1,0 +1,36 @@
+@import url("layout.css");
+@import url("components.css");
+
+:root {
+  --ink: #1a1714;
+  --muted: #3f3a34;
+  --cream: #f3ecdf;
+  --card: #fffdf8;
+  --line: #e0d3c0;
+  --copper: #b4652f;
+  --copper-ink: #8a4318;
+  --green: #16423c;
+  --green-soft: #e7f2ee;
+  --brick: #9c2f2f;
+  --brick-soft: #f8e6e2;
+  --stone: #e7dccb;
+  --shadow: 0 1px 0 rgba(28, 22, 16, 0.06);
+  --font: "Segoe UI", Bahnschrift, Arial, sans-serif;
+  --num: Bahnschrift, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--cream);
+  font-size: 15px;
+  line-height: 1.35;
+}
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--copper-ink); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.35rem; line-height: 1.1; }
+h2 { font-size: 1rem; }
+.nums, .v, .bar-fig, .money, td.num, .donut-v { font-family: var(--num); font-variant-numeric: tabular-nums; }

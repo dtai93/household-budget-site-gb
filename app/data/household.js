@@ -47,13 +47,13 @@ export const HOUSEHOLD = {
     { id: "giving", label: "Giving", group: "fun", amount: 90 },
   ],
   bills: [
-    { payee: "Northwind Mortgage", category: "mortgage", dueDay: 1, amount: 1864 },
-    { payee: "Duke Energy", category: "utilities", dueDay: 12, amount: 176 },
-    { payee: "Piedmont Gas", category: "utilities", dueDay: 20, amount: 71 },
-    { payee: "County Water Authority", category: "utilities", dueDay: 15, amount: 84 },
-    { payee: "Lumen Mutual", category: "car-insurance", dueDay: 22, amount: 196 },
-    { payee: "Harbor Mobile", category: "phone-internet", dueDay: 18, amount: 78 },
-    { payee: "Clearwave Internet", category: "phone-internet", dueDay: 8, amount: 79 },
+    { payee: "Northwind Mortgage", category: "mortgage", dueDay: 1, amount: 1864, autopay: true },
+    { payee: "Duke Energy", category: "utilities", dueDay: 12, amount: 176, autopay: false },
+    { payee: "Piedmont Gas", category: "utilities", dueDay: 20, amount: 71, autopay: false },
+    { payee: "County Water Authority", category: "utilities", dueDay: 15, amount: 84, autopay: true },
+    { payee: "Lumen Mutual", category: "car-insurance", dueDay: 22, amount: 196, autopay: true },
+    { payee: "Harbor Mobile", category: "phone-internet", dueDay: 18, amount: 78, autopay: true },
+    { payee: "Clearwave Internet", category: "phone-internet", dueDay: 8, amount: 79, autopay: true },
   ],
   goals: [
     {
