@@ -5,7 +5,7 @@
   padding: 8px 10px;
   box-shadow: var(--shadow);
 }
-.card h2 { margin-bottom: 6px; }
+.card h2 { margin-bottom: 4px; }
 .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; }
 .stat .k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted); }
 .stat .v { font-size: 1.45rem; font-weight: 700; color: var(--green); line-height: 1.15; }
@@ -16,11 +16,11 @@
 .legend { list-style: none; margin: 6px 0 0; padding: 0; }
 .legend li { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; padding: 2px 0; }
 .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; }
-.donut { width: 150px; height: 150px; }
+.donut { width: 128px; height: 128px; }
 .donut-k { font-size: 11px; fill: var(--muted); }
 .donut-v { font-size: 16px; font-weight: 700; fill: var(--green); }
 .chart-row { display: flex; gap: 8px; align-items: center; }
-.bar-row { display: grid; grid-template-columns: 92px 1fr 72px; gap: 4px; align-items: center; margin: 2px 0; }
+.bar-row { display: grid; grid-template-columns: 92px 1fr 72px; gap: 4px; align-items: center; margin: 0; line-height: 1.05; }
 .bar-name { font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-track { position: relative; height: 10px; background: #efe4d4; border-radius: 99px; }
 .bar-track .spent { position: absolute; left: 0; top: 0; height: 10px; border-radius: 99px; background: var(--green); }
@@ -31,7 +31,7 @@
 .bar-fig.over { color: var(--brick); }
 .bar-fig.mark { color: var(--copper-ink); }
 input[type="range"] { accent-color: var(--copper); width: 100%; }
-.alert { border-left: 4px solid var(--copper); padding: 4px 0 4px 8px; margin: 6px 0; }
+.alert { border-left: 4px solid var(--copper); padding: 2px 0 2px 8px; margin: 2px 0; }
 .alert strong { display: block; }
 .alert p, .mini { font-size: 0.8rem; }
 .list { list-style: none; margin: 0; padding: 0; }
@@ -86,12 +86,19 @@ td.num, th.num { text-align: right; }
 .chip.on { background: var(--green); color: #fff; border-color: var(--green); font-weight: 700; }
 .ring { width: 72px; height: 72px; }
 .goal { display: flex; gap: 10px; align-items: center; }
+.goal-line { margin-top: 6px; }
+.goal-line { padding: 6px 10px; }
+.goal-line h2 { display: flex; justify-content: space-between; align-items: baseline; }
+.goal-line h2 a { font-size: 0.78rem; font-weight: 600; }
+.goal-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.goal-cols strong { font-size: 0.82rem; }
+.goal-cols .meter { margin: 2px 0; }
 .line { width: 100%; height: auto; }
 .line .grid { stroke: var(--line); stroke-width: 1; }
 .line .axis { font-size: 11px; fill: var(--muted); }
 .compare { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 @media (max-width: 699px) {
-  .plan-row, .compare { grid-template-columns: 1fr 1fr; }
+  .plan-row, .compare, .goal-cols { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: 70px 1fr 64px; }
   .cal .day { min-height: 54px; }
 }

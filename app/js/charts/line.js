@@ -13,7 +13,7 @@ function sample(points, max) {
 
 export function lineChart(series) {
   const width = 640;
-  const height = 168;
+  const height = 112;
   const pad = { l: 52, r: 12, t: 16, b: 28 };
   const longest = Math.max(1, ...series.map((item) => item.points.length));
   const sampled = series.map((item) => ({ ...item, pts: sample(item.points, 80) }));

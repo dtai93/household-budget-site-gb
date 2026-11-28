@@ -8,6 +8,16 @@ import { homeAlerts, upcomingItems, dayLabel, shortName } from "../widgets/home.
 import { BENCHMARKS } from "../../data/benchmarks.js";
 
 const COLOR = { fixed: "#16423c", everyday: "#b4652f", future: "#2f6f62", fun: "#c47b32" };
+const GOAL_CAT = { emergency: "emergency", "roth-2026": "roth", repairs: "repairs" };
+
+function goalStrip(state, rows) {
+  return state.goals.map((goal) => {
+    const spent = rows.find((row) => row.id === GOAL_CAT[goal.id])?.spent || 0;
+    const saved = goal.saved + spent;
+    const ratio = goal.target ? Math.max(0, Math.min(1, saved / goal.target)) : 0;
+    return `<div><strong>${esc(goal.label)}</strong> ${pct(ratio)}<div class="meter"><i style="width:${Math.round(ratio * 100)}%"></i></div><span class="mini">${money(saved)} of ${money(goal.target)}</span></div>`;
+  }).join("");
+}
 
 export function render(root) {
   const state = snapshot();
@@ -57,6 +67,10 @@ export function render(root) {
         <p class="source">Green is on plan. Brick means spent more than the November plan. <a href="#/plan">Edit the plan</a></p>
       </article>
     </div>
+    <section class="card goal-line">
+      <h2>Savings goals <a href="#/goals">Open goals</a></h2>
+      <div class="goal-cols">${goalStrip(state, math.rows)}</div>
+    </section>
     <div class="grid-3">
       <article class="card">
         <h2>What to look at</h2>
